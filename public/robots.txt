@@ -1,0 +1,31 @@
+User-agent: *
+Allow: /
+
+# Buscadores e assistentes de IA que citam sites nas respostas (liberados de propósito).
+# Para impedir só o uso em treinamento de modelos, troque "Allow: /" por "Disallow: /"
+# nos blocos GPTBot, ClaudeBot e Google-Extended.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://psicologaleticiavandes.com.br/sitemap.xml
