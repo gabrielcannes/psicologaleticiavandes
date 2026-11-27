@@ -1,0 +1,12 @@
+---
+/** Botão "Agendar sessão" que abre o WhatsApp. `size`: sm (barra do topo), lg (convite final) ou padrão. */
+import Icon from './Icon.astro';
+import { WHATSAPP_URL } from '../config/site';
+
+interface Props {
+  size?: 'sm' | 'lg';
+}
+
+const { size } = Astro.props;
+---
+<a class:list={['lv-cta', size && `lv-cta--${size}`]} href={WHATSAPP_URL} rel="noopener"><Icon name="wa" />Agendar sessão</a>

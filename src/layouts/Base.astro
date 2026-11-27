@@ -1,0 +1,64 @@
+---
+/**
+ * Estrutura comum da página: <head> com SEO, redes sociais e JSON-LD; barra do topo;
+ * ícones; animação de entrada e Analytics no fim do <body>.
+ * Título, descrição, links e ID do Analytics ficam em src/config/site.ts.
+ */
+import '../styles/global.css';
+import IconSprite from '../components/IconSprite.astro';
+import Header from '../components/Header.astro';
+import Reveal from '../components/Reveal.astro';
+import Analytics from '../components/Analytics.astro';
+import { SITE_URL, TITLE, DESCRIPTION, OG_IMAGE, INSTAGRAM_URL } from '../config/site';
+import { schema } from '../data/schema';
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{TITLE}</title>
+<meta name="description" content={DESCRIPTION}>
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#E6ECF6">
+<meta name="author" content="Letícia Vandes">
+<link rel="canonical" href={SITE_URL}>
+<link rel="alternate" hreflang="pt-BR" href={SITE_URL}>
+<link rel="me" href={INSTAGRAM_URL}>
+{/* TODO: após cadastrar o site no Google Search Console (verificação por tag HTML), colar aqui: <meta name="google-site-verification" content="..."> */}
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Letícia Vandes, psicóloga">
+<meta property="og:title" content="Psicóloga Online para Mulheres | Letícia Vandes">
+<meta property="og:description" content="Psicoterapia online em TCC para mulheres com ansiedade e sobrecarga. Agende sua sessão com Letícia Vandes.">
+<meta property="og:url" content={SITE_URL}>
+<meta property="og:image" content={OG_IMAGE}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Letícia Vandes, psicóloga clínica, sorrindo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Psicóloga Online para Mulheres | Letícia Vandes">
+<meta name="twitter:description" content="Psicoterapia online em TCC para mulheres com ansiedade e sobrecarga.">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M5 30V15a11 11 0 0 1 22 0v15z' fill='%233A5BA0'/></svg>">
+<link rel="preload" href="/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/hero-leticia-psicologa-761.webp"
+      imagesrcset="/assets/hero-leticia-psicologa-560.webp 560w, /assets/hero-leticia-psicologa-761.webp 761w" imagesizes="(max-width: 860px) 82vw, 30rem">
+
+{/* marca que o JS está ativo antes de pintar a página (evita o menu e a animação "piscarem") */}
+<script is:inline>document.documentElement.classList.add('js');</script>
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</head>
+<body>
+<IconSprite />
+<Header />
+<main>
+  <slot />
+</main>
+<Reveal />
+<Analytics />
+</body>
+</html>

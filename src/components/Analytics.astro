@@ -1,0 +1,113 @@
+---
+/**
+ * Google Analytics 4 com aviso de cookies: o GA só carrega depois que a pessoa aceita.
+ * O ID fica em src/config/site.ts (GA_ID). Enquanto for G-XXXXXXXXXX, nada é carregado
+ * e nenhum aviso aparece.
+ * Também cria o botão "Preferências de cookies" no rodapé, para a pessoa rever a escolha.
+ */
+import { GA_ID } from '../config/site';
+---
+<div id="lv-analytics" data-ga={GA_ID} hidden></div>
+
+<style is:global>
+  .lv-footnav .lv-linklike {
+    font: inherit; color: var(--ink); background: none; border: 0; padding: 0.25rem 0; cursor: pointer;
+  }
+  .lv-footnav .lv-linklike:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .lv-footnav .lv-linklike:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+  .lv-consent {
+    position: fixed; z-index: 60; left: 1rem; bottom: 1rem; width: min(25rem, calc(100% - 2rem));
+    padding: 1.1rem 1.2rem 1.2rem; border-radius: 20px; background: var(--surface);
+    box-shadow: 0 18px 40px -16px hsl(var(--shadow) / 0.45), 0 0 0 1px var(--hairline);
+    font-size: 0.88rem; line-height: 1.5; color: var(--ink-soft);
+  }
+  .lv-consent p { text-wrap: pretty; }
+  .lv-consent__btns { display: flex; gap: 0.6rem; margin-top: 0.9rem; }
+  .lv-consent__btns button {
+    flex: 1; font: inherit; font-weight: 600; font-size: 0.9rem; padding: 0.65rem 1rem; border-radius: 999px; cursor: pointer;
+    border: 1.5px solid var(--accent); background: transparent; color: var(--accent);
+  }
+  .lv-consent__btns button[data-v="yes"] { background: var(--accent); color: var(--accent-ink); }
+  .lv-consent__btns button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+</style>
+
+<script>
+  declare global {
+    interface Window { dataLayer: unknown[]; gtag: (...args: unknown[]) => void; }
+  }
+
+  const ID = document.getElementById('lv-analytics')?.dataset.ga || '';
+  const KEY = 'lv-cookies'; // 'yes' ou 'no'
+
+  if (/^G-[A-Z0-9]{6,}$/.test(ID) && ID !== 'G-XXXXXXXXXX') {
+    let loaded = false;
+    let box: HTMLElement | null = null;
+
+    const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+    const save = (v: string) => { try { localStorage.setItem(KEY, v); } catch { /* sem armazenamento */ } };
+
+    const load = () => {
+      if (loaded) return;
+      loaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ID);
+      document.head.appendChild(s);
+    };
+
+    // Eventos de conversão: clique no WhatsApp e no Instagram (só depois do aceite).
+    document.addEventListener('click', (e) => {
+      if (!loaded || !window.gtag) return;
+      const a = (e.target as Element | null)?.closest?.('a[href]');
+      if (!a) return;
+      const href = a.getAttribute('href') || '';
+      const sec = a.closest('section, header, footer');
+      const where = sec ? (sec.id || sec.tagName.toLowerCase()) : 'pagina';
+      if (href.includes('wa.me/')) window.gtag('event', 'click_whatsapp', { link_location: where });
+      else if (href.includes('instagram.com/')) window.gtag('event', 'click_instagram', { link_location: where });
+    });
+
+    const hide = () => { box?.remove(); box = null; };
+
+    const ask = () => {
+      if (box) return;
+      box = document.createElement('div');
+      box.className = 'lv-consent';
+      box.setAttribute('role', 'region');
+      box.setAttribute('aria-label', 'Aviso de cookies');
+      box.innerHTML =
+        '<p>Usamos o Google Analytics para medir os acessos ao site. Ele só é ativado se você aceitar, e nenhum dado seu é coletado se você recusar.</p>' +
+        '<div class="lv-consent__btns">' +
+        '<button type="button" data-v="no">Recusar</button>' +
+        '<button type="button" data-v="yes">Aceitar</button>' +
+        '</div>';
+      box.addEventListener('click', (e) => {
+        const v = (e.target as Element | null)?.getAttribute?.('data-v');
+        if (!v) return;
+        save(v);
+        if (v === 'yes') load();
+        hide();
+      });
+      document.body.appendChild(box);
+    };
+
+    // Link no rodapé para a pessoa rever a escolha.
+    const nav = document.querySelector('.lv-footnav');
+    if (nav) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'lv-linklike';
+      b.textContent = 'Preferências de cookies';
+      b.addEventListener('click', ask);
+      nav.appendChild(b);
+    }
+
+    const saved = read();
+    if (saved === 'yes') load();
+    else if (saved !== 'no') ask();
+  }
+</script>

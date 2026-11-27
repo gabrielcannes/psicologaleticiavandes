@@ -1,0 +1,45 @@
+---
+/** Rodapé: contatos, aviso do CVV e crédito de desenvolvimento. */
+import Icon from './Icon.astro';
+import { WHATSAPP_URL, PHONE_DISPLAY, INSTAGRAM_URL, DEVELOPER_URL } from '../config/site';
+---
+<footer class="lv-wrap">
+  <nav class="lv-footnav" aria-label="Contato">
+    <a href={WHATSAPP_URL} rel="noopener" target="_blank"><Icon name="wa" />WhatsApp {PHONE_DISPLAY}<span class="lv-sr"> (abre em nova aba)</span></a>
+    <a href={INSTAGRAM_URL} rel="me noopener" target="_blank"><Icon name="ig" />Instagram<span class="lv-sr"> (abre em nova aba)</span></a>
+  </nav>
+  <div class="lv-foot">
+    <p>Em situação de crise, ligue 188 (CVV, 24 horas) ou procure o serviço de urgência mais próximo.</p>
+  </div>
+  <p class="lv-credit">Desenvolvido por <a href={DEVELOPER_URL} rel="noopener" target="_blank"><Icon name="in" />Gabriel Cannes<span class="lv-sr"> (LinkedIn, abre em nova aba)</span></a></p>
+</footer>
+
+<style is:global>
+  .lv-footnav {
+    margin-top: clamp(4rem, 8vw, 7rem); padding-top: 1.4rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem;
+    font-size: 0.86rem; border-top: 1px solid var(--hairline);
+  }
+  .lv-footnav a { color: var(--ink); text-decoration: none; padding-block: 0.25rem; }
+  .lv-footnav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .lv-footnav a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+  .lv-foot {
+    margin-top: 0.8rem; padding-block: 1.4rem 1.8rem;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.35rem 2rem;
+    font-size: 0.8rem; line-height: 1.5; color: var(--ink-soft);
+  }
+
+  .lv-credit {                       /* crédito de desenvolvimento: faixa própria, bem discreta */
+    padding-block: 1.1rem 1.6rem; border-top: 1px solid var(--hairline);
+    font-size: 0.78rem; color: var(--ink-soft);
+  }
+  .lv-credit a { color: var(--ink); text-decoration: none; }
+  .lv-credit a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .lv-credit a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+  .lv-credit .lv-ico { width: 1em; height: 1em; margin-inline: 0.15em 0.35em; vertical-align: -0.12em; }
+
+  @media (max-width: 860px) {
+    .lv-footnav { gap: 0.2rem 1.2rem; font-size: 0.82rem; }
+    .lv-foot { flex-direction: column; text-align: left; font-size: 0.76rem; }
+    .lv-credit { font-size: 0.74rem; }
+  }
+</style>

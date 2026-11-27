@@ -1,0 +1,56 @@
+---
+/** 7 · Perguntas frequentes. Os textos ficam em src/data/faq.ts (a mesma lista gera o JSON-LD). */
+import WhatsAppButton from '../WhatsAppButton.astro';
+import { faq } from '../../data/faq';
+---
+<section id="faq" class="lv-sec lv-faq" aria-labelledby="faq-h">
+  <div class="lv-wrap lv-faq__grid">
+    <div class="lv-faq__side" data-reveal>
+      <h2 id="faq-h" class="lv-display lv-h2">Perguntas frequentes sobre terapia online para <em>mulheres</em></h2>
+      <p class="lv-faq__note">Ficou com alguma dúvida? Você pode me chamar no WhatsApp.</p>
+      <WhatsAppButton />
+    </div>
+    <div class="lv-faq__list">
+      {faq.map((item) => (
+        <details class="lv-q" data-reveal open={item.open}>
+          <summary>{item.question}</summary>
+          {item.answer.map((p) => <p>{p}</p>)}
+          {item.sources && (
+            <p class="lv-q__src">Estudos de referência: {item.sources.map((s, i) => (
+              <>{i > 0 && '; '}<a href={s.href} rel="noopener">{s.label}</a></>
+            ))}.</p>
+          )}
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .lv-faq { background: linear-gradient(180deg, var(--lav), var(--mist)); }
+  .lv-faq__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .lv-faq__side .lv-h2 { font-size: clamp(1.8rem, 1.2rem + 1.9vw, 2.6rem); }
+  .lv-faq__note { margin-top: 1.2rem; color: var(--ink-soft); max-width: 24rem; text-wrap: pretty; }
+  .lv-faq__side .lv-cta { margin-top: 1.6rem; }
+  .lv-faq__list { border-top: 1px solid var(--hairline); }
+  .lv-q { border-bottom: 1px solid var(--hairline); }
+  .lv-q summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 1.2rem;
+    padding-block: 1.3rem; font-family: var(--font-display); font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem); line-height: 1.25; letter-spacing: -0.01em;
+  }
+  .lv-q summary::-webkit-details-marker { display: none; }
+  .lv-q summary::after { content: "+"; flex: none; font-family: var(--font-text); font-size: 1.5rem; line-height: 1; color: var(--accent); }
+  .lv-q[open] summary::after { content: "\2013"; }
+  .lv-q summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+  .lv-q p { padding-bottom: 1.5rem; max-width: 40rem; color: var(--ink-soft); text-wrap: pretty; }
+  .lv-q p:not(:last-child) { padding-bottom: 0.85rem; }
+  .lv-q .lv-q__src { font-size: 0.8rem; line-height: 1.5; padding-top: 0.4rem; padding-bottom: 1.5rem; }
+  .lv-q .lv-q__src a { color: var(--accent); text-underline-offset: 3px; }
+
+  @media (min-width: 861px) and (min-height: 700px) {
+    .lv-faq__side { position: sticky; top: 6rem; }
+  }
+  @media (max-width: 860px) {
+    .lv-faq__grid { grid-template-columns: 1fr; }
+  }
+</style>

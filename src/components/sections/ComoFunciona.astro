@@ -1,0 +1,61 @@
+---
+/**
+ * 6 · Como funciona: os 3 passos do atendimento.
+ * TODO: confirmar com a Letícia se os passos, o formato (videochamada) e a duração/frequência
+ * refletem o atendimento dela; ajustar o texto se preciso.
+ */
+const steps = [
+  {
+    title: 'Primeiro contato',
+    text: 'Você me chama pelo WhatsApp, conta brevemente o que está buscando e combinamos um horário para nosso primeiro encontro.',
+  },
+  {
+    title: 'Primeira sessão',
+    text: 'Na primeira sessão, conversamos com mais calma sobre o que está acontecendo na sua vida e o que te levou a buscar ajuda. Também explico como funciona o acompanhamento e como podemos trabalhar juntas.',
+  },
+  {
+    title: 'Acompanhamento em TCC',
+    text: 'Ao longo da terapia, construir juntas estratégias para lidar com as dificuldades que você está enfrentando. Também definimos objetivos terapêuticos de acordo com suas necessidades e com as mudanças que deseja alcançar.',
+  },
+];
+---
+<section id="como-funciona" class="lv-sec lv-how" aria-labelledby="how-h">
+  <div class="lv-wrap">
+    <div class="lv-how__head" data-reveal>
+      <h2 id="how-h" class="lv-display lv-h2">Como funciona a <em>terapia online</em></h2>
+      <p class="lv-how__lead">O atendimento psicológico é online, por videochamada, individual e sigiloso.</p>
+    </div>
+    <ol class="lv-steps">
+      {steps.map((s, i) => (
+        <li data-reveal>
+          <span class="lv-steps__n" aria-hidden="true">{i + 1}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style is:global>
+  .lv-how { background: linear-gradient(180deg, var(--mist), var(--lav)); }
+  .lv-how__head { max-width: 40rem; margin-inline: auto; text-align: center; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .lv-how__lead { margin-top: 1rem; font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem); color: var(--ink-soft); }
+  .lv-steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3.5vw, 3.5rem); }
+  .lv-steps li { border-top: 1px solid var(--hairline); padding-top: 1.4rem; }
+  .lv-steps__n {
+    display: block; font-family: var(--font-display); font-style: italic; font-weight: 400; line-height: 1;
+    font-size: clamp(2.6rem, 2rem + 2vw, 3.6rem); color: color-mix(in oklab, var(--accent) 55%, transparent);
+  }
+  .lv-steps h3 { margin-top: 0.9rem; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.25rem, 1.05rem + 0.45vw, 1.5rem); line-height: 1.15; letter-spacing: -0.012em; }
+  .lv-steps p { margin-top: 0.6rem; color: var(--ink-soft); text-wrap: pretty; }
+
+  @media (max-width: 860px) {
+    .lv-steps { grid-template-columns: 1fr; gap: 1.8rem; }
+    .lv-steps li { display: grid; grid-template-columns: 2.4rem 1fr; column-gap: 0.9rem; align-items: start; }
+    .lv-steps__n { grid-row: 1 / span 2; font-size: 2.4rem; }
+    .lv-steps h3 { margin-top: 0.2rem; }
+    .lv-steps p { grid-column: 2; margin-top: 0.35rem; }
+    .lv-how__head { text-align: left; margin-inline: 0; }
+  }
+</style>

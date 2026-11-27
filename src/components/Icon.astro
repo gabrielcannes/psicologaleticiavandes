@@ -1,0 +1,17 @@
+---
+/**
+ * Ícone do site (os desenhos ficam em IconSprite.astro).
+ * O tamanho fixo em width/height é de propósito: se o CSS demorar a carregar,
+ * o ícone não aparece gigante.
+ */
+export type IconName = 'wa' | 'in' | 'chat' | 'home' | 'lock' | 'globe' | 'ig';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 18, class: className = 'lv-ico' } = Astro.props;
+---
+<svg class={className} width={size} height={size} aria-hidden="true" focusable="false"><use href={`#i-${name}`}/></svg>

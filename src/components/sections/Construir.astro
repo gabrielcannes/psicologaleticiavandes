@@ -1,0 +1,86 @@
+---
+/** 5 · Possibilidade: "O que podemos construir juntas", foto + cartões coloridos. */
+type Tone = 'blush' | 'mist' | 'lav' | 'peach';
+
+const cards: { tone: Tone; title: string; text: string }[] = [
+  { tone: 'blush', title: 'Mais tranquilidade', text: 'Você aprende a lidar com preocupações e incertezas sem precisar antecipar ou controlar tudo.' },
+  { tone: 'mist', title: 'Uma relação mais gentil consigo', text: 'Trabalhamos a autocrítica e a sensação de nunca ser suficiente, para você se tratar com mais gentileza.' },
+  { tone: 'lav', title: 'Mais confiança', text: 'Você desenvolve recursos para tomar decisões, lidar com erros e enfrentar situações difíceis.' },
+  { tone: 'peach', title: 'Limites, sem culpa', text: 'Você aprende a reconhecer e respeitar os seus limites, sem sentir culpa por isso.' },
+  { tone: 'mist', title: 'Mais equilíbrio', text: 'Trabalhamos o equilíbrio entre responsabilidades, trabalho, estudos, relacionamentos e vida pessoal.' },
+  { tone: 'blush', title: 'Menos peso na rotina', text: 'Você conhece estratégias para lidar com a procrastinação, a sobrecarga e as dificuldades do dia a dia.' },
+  { tone: 'lav', title: 'Paz com as emoções', text: 'Você constrói uma relação mais saudável com o que sente, sem fugir das emoções nem tentar resolver tudo de imediato.' },
+];
+---
+<section id="construir" class="lv-sec lv-range" aria-labelledby="range-h">
+  <div class="lv-wrap lv-range__grid">
+    <div class="lv-range__lead">
+      <h2 id="range-h" class="lv-display lv-h2" data-reveal>O que podemos construir <em>juntas</em></h2>
+      <figure class="lv-range__pic" data-reveal>
+        <img src="/assets/leticia-psicologa-cafe-480.webp"
+             srcset="/assets/leticia-psicologa-cafe-480.webp 480w, /assets/leticia-psicologa-cafe-800.webp 800w"
+             sizes="(max-width: 860px) 70vw, 20rem" width="480" height="720" loading="lazy" decoding="async"
+             alt="Mãos de Letícia Vandes segurando uma xícara de café sobre o braço do sofá, em um momento de pausa">
+      </figure>
+    </div>
+
+    <div class="lv-cards">
+      {cards.map((c) => (
+        <article class={`lv-card lv-card--${c.tone}`} data-reveal>
+          <h3>{c.title}</h3>
+          <p>{c.text}</p>
+        </article>
+      ))}
+      <p class="lv-cards__end" data-reveal>O objetivo é ter recursos para lidar com os problemas sem viver em constante cobrança, preocupação e exaustão.</p>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .lv-range { background: linear-gradient(180deg, var(--ice), var(--mist)); }
+  .lv-range__grid {
+    display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 6vw, 6rem); align-items: start;
+  }
+  .lv-range__lead { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
+  .lv-range__pic {                  /* foto inteira (2:3), sem recorte em arco */
+    width: min(100%, 20rem); aspect-ratio: 2 / 3; overflow: hidden; border-radius: var(--r-lg);
+    box-shadow: 0 30px 70px -40px hsl(var(--shadow) / 0.5), inset 0 0 0 1px rgb(255 255 255 / 0.6);
+  }
+  .lv-range__pic img { width: 100%; height: 100%; object-fit: cover; }
+  .lv-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.9rem, 1.6vw, 1.25rem); }
+  .lv-card {
+    padding: 1.75rem 1.6rem 1.8rem; border-radius: var(--r-md); min-height: 11.5rem;
+    display: flex; flex-direction: column; justify-content: flex-end; gap: 0.7rem;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 22px 46px -34px hsl(var(--shadow) / 0.5);
+  }
+  .lv-card h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.4rem, 1.1rem + 0.7vw, 1.75rem); line-height: 1.14; letter-spacing: -0.012em; text-wrap: balance; }
+  .lv-card p { color: var(--ink-soft); font-size: 1rem; line-height: 1.55; text-wrap: pretty; }
+  .lv-card--blush { background: var(--blush); }
+  .lv-card--mist  { background: color-mix(in oklab, var(--mist) 70%, white); }
+  .lv-card--lav   { background: var(--lav); }
+  .lv-card--peach { background: var(--peach); }
+  .lv-cards__end {
+    align-self: center; padding: 0.5rem 0.4rem;
+    font-family: var(--font-display); font-style: italic; font-size: clamp(1.25rem, 1rem + 0.8vw, 1.6rem);
+    line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance;
+  }
+
+  /* desktop: título + foto acompanham os cartões (sem vazio embaixo) e os cartões ficam alinhados pelo topo */
+  @media (min-width: 861px) {
+    .lv-card { justify-content: flex-start; padding: 1.6rem 1.5rem 1.7rem; }
+    .lv-card h3 { font-size: clamp(1.35rem, 1.05rem + 0.45vw, 1.55rem); }
+  }
+  @media (min-width: 861px) and (min-height: 700px) {
+    .lv-range__lead { position: sticky; top: 6rem; }
+  }
+
+  /* celular: foto centralizada em cima, título logo abaixo, ligando com os cartões */
+  @media (max-width: 860px) {
+    .lv-range__grid { grid-template-columns: 1fr; }
+    .lv-range__lead { gap: 1.75rem; }
+    .lv-range__pic { order: -1; justify-self: center; width: min(72vw, 18rem); }
+    .lv-cards { grid-template-columns: 1fr; }
+    .lv-card { min-height: 0; }
+  }
+</style>

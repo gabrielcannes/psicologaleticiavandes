@@ -1,0 +1,160 @@
+---
+/**
+ * Barra fixa do topo: nome, menu de seções e botão de agendar.
+ * Desktop: links no centro. Telas até 1080px: botão ☰ que abre um painel.
+ * Para mudar os itens do menu, edite a lista `links` abaixo (o href é o id da seção).
+ */
+import WhatsAppButton from './WhatsAppButton.astro';
+
+const links = [
+  { href: '#topo', label: 'Início' },
+  { href: '#sobre', label: 'Sobre' },
+  { href: '#construir', label: 'O que podemos construir' },
+  { href: '#como-funciona', label: 'Como funciona' },
+  { href: '#faq', label: 'Dúvidas' },
+];
+---
+<header class="lv-bar">
+  <a class="lv-mark" href="#topo" aria-label="Letícia Vandes, psicóloga. Voltar ao início">
+    <span class="lv-mark__name">Letícia Vandes</span>
+    <span class="lv-mark__role">Psicóloga clínica</span>
+  </a>
+  <nav class="lv-nav" id="lv-nav" aria-label="Navegação principal">
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+  </nav>
+  <button class="lv-menu" type="button" aria-controls="lv-nav" aria-expanded="false">
+    <span class="lv-menu__lines" aria-hidden="true"></span><span class="lv-sr">Abrir menu</span>
+  </button>
+  <WhatsAppButton size="sm" />
+</header>
+
+<style is:global>
+  .lv-bar {
+    position: fixed; inset: 0 0 auto 0; z-index: 10; height: var(--bar-h);
+    display: flex; align-items: center; justify-content: space-between;
+    padding-inline: var(--gutter);
+    background: linear-gradient(to bottom, rgb(246 247 251 / 0.9), rgb(246 247 251 / 0));
+    pointer-events: none;
+  }
+  .lv-bar > * { pointer-events: auto; }
+  .lv-bar::before {                  /* ao rolar a página, a barra ganha um fundo fosco para o menu continuar legível */
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: rgb(246 247 251 / 0.78); border-bottom: 1px solid var(--hairline);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+    opacity: 0; transition: opacity 240ms ease;
+  }
+  .lv-bar.is-solid::before, .lv-bar.is-open::before { opacity: 1; }
+
+  /* menu (desktop: links no centro da barra) */
+  .lv-nav { display: flex; align-items: center; gap: clamp(1.2rem, 2.4vw, 2.2rem); margin-inline: auto; padding-inline: 2rem; }
+  .lv-nav a {
+    position: relative; font-size: 0.92rem; font-weight: 500; color: var(--ink-soft); text-decoration: none;
+    padding-block: 0.4rem; white-space: nowrap; transition: color 160ms ease;
+  }
+  .lv-nav a::after {                 /* filete fino que cresce no hover e marca a seção atual */
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0.1rem; height: 1px; background: currentColor;
+    transform: scaleX(0); transform-origin: left; transition: transform 220ms ease;
+  }
+  .lv-nav a:hover, .lv-nav a[aria-current="true"] { color: var(--ink); }
+  .lv-nav a:hover::after, .lv-nav a[aria-current="true"]::after { transform: scaleX(1); }
+  .lv-nav a:focus-visible, .lv-menu:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+  .lv-menu { display: none; }
+
+  /* menu (telas menores: botão que abre um painel) */
+  @media (max-width: 1080px) {
+    .js .lv-menu {
+      display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-left: auto; margin-right: 0.6rem;
+      border: 0; border-radius: 999px; background: rgb(255 255 255 / 0.55); color: var(--ink); cursor: pointer;
+      box-shadow: inset 0 0 0 1px var(--hairline);
+    }
+    .lv-menu__lines, .lv-menu__lines::before, .lv-menu__lines::after {
+      display: block; width: 1.05rem; height: 1.5px; border-radius: 2px; background: currentColor;
+      transition: transform 220ms ease, opacity 160ms ease;
+    }
+    .lv-menu__lines { position: relative; }
+    .lv-menu__lines::before, .lv-menu__lines::after { content: ""; position: absolute; left: 0; }
+    .lv-menu__lines::before { top: -0.36rem; }
+    .lv-menu__lines::after { top: 0.36rem; }
+    .lv-bar.is-open .lv-menu__lines { background: transparent; }
+    .lv-bar.is-open .lv-menu__lines::before { transform: translateY(0.36rem) rotate(45deg); }
+    .lv-bar.is-open .lv-menu__lines::after { transform: translateY(-0.36rem) rotate(-45deg); }
+
+    .lv-nav {
+      position: absolute; top: calc(var(--bar-h) - 0.25rem); left: var(--gutter); right: var(--gutter);
+      flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 0.5rem 1.4rem;
+      background: var(--surface); border-radius: var(--r-md);
+      box-shadow: 0 30px 60px -30px hsl(var(--shadow) / 0.45), inset 0 0 0 1px var(--hairline);
+    }
+    .js .lv-bar:not(.is-open) .lv-nav { display: none; }
+    .lv-nav a {
+      font-family: var(--font-display); font-size: 1.3rem; font-weight: 400; color: var(--ink);
+      padding-block: 0.95rem; white-space: normal;
+    }
+    .lv-nav a + a { border-top: 1px solid var(--hairline); }
+    .lv-nav a::after { display: none; }
+    .lv-nav a[aria-current="true"] { font-style: italic; }
+  }
+  @media (max-width: 1080px) { html:not(.js) .lv-nav { display: none; } }
+
+  .lv-mark { display: flex; flex-direction: column; line-height: 1.1; text-decoration: none; }
+  .lv-mark__name { font-family: var(--font-display); font-size: 1.28rem; font-weight: 500; letter-spacing: -0.01em; }
+  .lv-mark__role { font-size: 0.74rem; color: var(--ink-soft); letter-spacing: 0.04em; margin-top: 0.15rem; }
+
+  @media (max-width: 860px) {
+    .lv-mark__name { font-size: 1.12rem; }
+    .lv-mark__role { font-size: 0.7rem; }
+  }
+</style>
+
+<script>
+  /* Fundo fosco ao rolar, menu do celular e destaque da seção atual. */
+  const bar = document.querySelector<HTMLElement>('.lv-bar');
+  if (bar) {
+    const btn = bar.querySelector<HTMLButtonElement>('.lv-menu');
+    const label = btn?.querySelector('.lv-sr');
+    const links = Array.from(bar.querySelectorAll<HTMLAnchorElement>('.lv-nav a'));
+
+    const onScroll = () => bar.classList.toggle('is-solid', window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const setOpen = (open: boolean) => {
+      bar.classList.toggle('is-open', open);
+      if (!btn) return;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (label) label.textContent = open ? 'Fechar menu' : 'Abrir menu';
+    };
+
+    if (btn) {
+      btn.addEventListener('click', () => setOpen(!bar.classList.contains('is-open')));
+      links.forEach((a) => a.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && bar.classList.contains('is-open')) { setOpen(false); btn.focus(); }
+      });
+      document.addEventListener('click', (e) => {
+        if (bar.classList.contains('is-open') && !bar.contains(e.target as Node)) setOpen(false);
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      const bySection = new Map<string, HTMLAnchorElement>();
+      links.forEach((a) => {
+        const sec = document.querySelector(a.getAttribute('href') || '');
+        if (sec) bySection.set(sec.id, a);
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          const a = bySection.get(en.target.id);
+          if (!a) return;
+          if (en.isIntersecting) {
+            links.forEach((l) => l.removeAttribute('aria-current'));
+            a.setAttribute('aria-current', 'true');
+          } else if (a.getAttribute('aria-current')) {
+            a.removeAttribute('aria-current');
+          }
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      bySection.forEach((_, id) => io.observe(document.getElementById(id)!));
+    }
+  }
+</script>

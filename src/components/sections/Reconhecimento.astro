@@ -1,0 +1,60 @@
+---
+/** 2 · Reconhecimento: a fachada + foto de um lado, o "por dentro" do outro. */
+---
+<section id="reconhecimento" class="lv-sec lv-tension" aria-label="Como pode estar sendo por dentro">
+  <div class="lv-wrap lv-tension__grid">
+    <div class="lv-tension__side">
+      <p class="lv-facade" data-reveal>Olhando de fora, parece que está tudo bem.</p>
+      <figure class="lv-tension__photo" data-reveal>
+        <img src="/assets/leticia-vandes-atendimento-online-520.webp"
+             srcset="/assets/leticia-vandes-atendimento-online-520.webp 520w, /assets/leticia-vandes-atendimento-online-900.webp 900w"
+             sizes="(max-width: 860px) 100vw, 22rem" width="520" height="780" loading="lazy" decoding="async"
+             alt="Letícia Vandes, psicóloga, digitando no notebook durante um atendimento online">
+      </figure>
+    </div>
+    <div class="lv-inside">
+      <p data-reveal>Você estuda, trabalha, cumpre suas responsabilidades e tenta conciliar tudo. Mas, por dentro, sente que está <strong>sempre atrasada</strong>, que deveria estar fazendo mais ou que <strong>nunca é suficiente</strong>.</p>
+      <p data-reveal><strong>A cabeça não para.</strong> Você pensa demais, imagina o que pode dar errado e sente dificuldade de simplesmente <strong>descansar</strong>.</p>
+      <p data-reveal>Talvez você tenha <strong>medo de decepcionar</strong> as pessoas, dificuldade de <strong>dizer não</strong> ou uma cobrança constante para fazer tudo da melhor maneira possível.</p>
+      <p data-reveal>E a ansiedade também aparece no corpo: <strong>tensão, dores, noites mal dormidas,</strong> um alerta que não desliga.</p>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .lv-tension { background: linear-gradient(180deg, var(--lav), var(--blush)); }
+  .lv-tension__grid {
+    display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start; gap: clamp(2rem, 6vw, 6rem);
+  }
+  .lv-tension__side { display: grid; gap: clamp(1.8rem, 3.2vw, 2.6rem); align-content: start; }
+  .lv-tension__photo {
+    width: min(100%, 22rem); aspect-ratio: 9 / 10; overflow: hidden; border-radius: var(--r-lg);
+    box-shadow: 0 30px 70px -40px hsl(var(--shadow) / 0.5), inset 0 0 0 1px rgb(255 255 255 / 0.6);
+  }
+  .lv-tension__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }   /* topo da foto (sorriso e colarinho) + mãos no teclado */
+  .lv-facade {                       /* a fachada: grande, mais suave */
+    font-family: var(--font-display); font-weight: 400; font-style: italic;
+    font-size: clamp(1.85rem, 1rem + 2.6vw, 3.1rem); line-height: 1.1; letter-spacing: -0.018em;
+    color: var(--ink-soft); text-wrap: balance;
+  }
+  .lv-inside {                       /* o "por dentro": régua fina + frases separadas por filetes */
+    border-left: 1px solid var(--hairline); padding-left: clamp(1.5rem, 4vw, 3.5rem);
+  }
+  .lv-inside p {
+    font-family: var(--font-display); font-weight: 400;
+    font-size: clamp(1.2rem, 0.95rem + 0.75vw, 1.5rem); line-height: 1.36; letter-spacing: -0.01em;
+    padding-block: clamp(1.05rem, 1.9vw, 1.6rem); text-wrap: pretty;
+  }
+  .lv-inside p + p { border-top: 1px solid var(--hairline); }
+  .lv-inside p:first-child { padding-top: 0.3rem; }
+  .lv-inside p:last-child { padding-bottom: 0; }
+  .lv-inside strong { font-weight: 650; }   /* destaques: só o negrito */
+
+  @media (max-width: 860px) {
+    .lv-tension__grid { grid-template-columns: 1fr; gap: 1.6rem; }
+    .lv-tension__photo { width: 100%; aspect-ratio: 9 / 10; }
+    .lv-inside { border-left: 0; padding-left: 0; border-top: 1px solid var(--hairline); padding-top: 0.4rem; }
+    .lv-inside p:first-child { padding-top: 1.2rem; }
+  }
+</style>
