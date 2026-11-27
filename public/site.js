@@ -94,3 +94,53 @@
   if (saved === 'yes') load();
   else if (saved !== 'no') ask();
 })();
+
+/* Barra do topo: fundo fosco ao rolar, menu no celular e destaque da seção atual. */
+(function () {
+  var bar = document.querySelector('.lv-bar');
+  if (!bar) return;
+  var btn = bar.querySelector('.lv-menu');
+  var label = btn && btn.querySelector('.lv-sr');
+  var links = [].slice.call(bar.querySelectorAll('.lv-nav a'));
+
+  function onScroll() { bar.classList.toggle('is-solid', window.scrollY > 12); }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  function setOpen(open) {
+    bar.classList.toggle('is-open', open);
+    if (!btn) return;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (label) label.textContent = open ? 'Fechar menu' : 'Abrir menu';
+  }
+  if (btn) {
+    btn.addEventListener('click', function () { setOpen(!bar.classList.contains('is-open')); });
+    links.forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && bar.classList.contains('is-open')) { setOpen(false); btn.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (bar.classList.contains('is-open') && !bar.contains(e.target)) setOpen(false);
+    });
+  }
+
+  if (!('IntersectionObserver' in window)) return;
+  var map = {};
+  links.forEach(function (a) {
+    var sec = document.querySelector(a.getAttribute('href'));
+    if (sec) map[sec.id] = a;
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      var a = map[en.target.id];
+      if (!a) return;
+      if (en.isIntersecting) {
+        links.forEach(function (l) { l.removeAttribute('aria-current'); });
+        a.setAttribute('aria-current', 'true');
+      } else if (a.getAttribute('aria-current')) {
+        a.removeAttribute('aria-current');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
+})();
