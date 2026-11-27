@@ -9,8 +9,10 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+# CSS e JS: o navegador sempre confere com o servidor se há versão nova (resposta 304 rápida quando não há).
+# Assim um deploy aparece na hora, sem precisar de ?v= nos links.
 /*.css
-  Cache-Control: public, max-age=86400
+  Cache-Control: no-cache
 
 /*.js
-  Cache-Control: public, max-age=86400
+  Cache-Control: no-cache

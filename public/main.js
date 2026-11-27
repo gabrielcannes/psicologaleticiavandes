@@ -17,7 +17,7 @@
 })();
 
 /* Google Analytics 4: só carrega depois que a pessoa aceita o aviso de cookies.
-   O ID fica no atributo data-ga da tag <script src="site.js"> no index.html.
+   O ID fica no atributo data-ga da tag <script src="main.js"> no index.html.
    Enquanto o ID for o de exemplo (G-XXXXXXXXXX), nada é carregado e nenhum aviso aparece. */
 (function () {
   var tag = document.currentScript;

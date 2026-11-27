@@ -80,7 +80,7 @@ Os textos seguem a parte de otimização de conteúdo para buscadores de IA (AEO
 ### Google Analytics (GA4)
 
 1. Em analytics.google.com crie uma propriedade e um fluxo de dados **Web**. Copie o ID de medição (formato `G-XXXXXXXXXX`).
-2. No final do `index.html`, troque `G-XXXXXXXXXX` em `<script src="site.js" data-ga="G-XXXXXXXXXX">` pelo seu ID. É o único lugar.
+2. No final do `index.html`, troque `G-XXXXXXXXXX` em `<script src="main.js" data-ga="G-XXXXXXXXXX">` pelo seu ID. É o único lugar.
 3. Enquanto o ID for `G-XXXXXXXXXX`, nada é carregado e nenhum aviso aparece.
 4. Com ID real, aparece um aviso de cookies com **Recusar** e **Aceitar** do mesmo peso. O Google só é chamado depois do "Aceitar" (LGPD). A escolha fica salva no navegador (`localStorage`, chave `lv-cookies`) e o rodapé tem o link "Preferências de cookies" para mudar de ideia.
 5. Sinais de publicidade do Google ficam desligados (`allow_google_signals` e `allow_ad_personalization_signals` = false).
@@ -100,11 +100,11 @@ pontos sensíveis) e o número no rodapé. O rodapé já traz o CVV (188) para c
 
 ```
 index.html   conteúdo, SEO, JSON-LD
-site.css     visual do site (fundo em degradê estático, tokens no topo)
-site.js      entrada suave de cada bloco + Google Analytics com aviso de cookies (ID em `data-ga`)
+styles.css   visual do site (fundo em degradê estático, tokens no topo)
+main.js      entrada suave de cada bloco + Google Analytics com aviso de cookies (ID em `data-ga`)
 assets/      fotos otimizadas (WebP) + imagem de compartilhamento
 fonts/       Fraunces e Figtree, hospedadas aqui (sem Google Fonts)
 ```
 
 Sem JavaScript, ou com `prefers-reduced-motion` ligado, tudo aparece de uma vez, sem animação.
-Para deixar a entrada ainda mais discreta (ou desligar), mexa em `.js [data-reveal]` no final do `site.css`.
+Para deixar a entrada ainda mais discreta (ou desligar), mexa em `.js [data-reveal]` no final do `styles.css`.
