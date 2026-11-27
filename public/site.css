@@ -155,7 +155,7 @@ a { color: inherit; }
 .lv-tension__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }   /* topo da foto (sorriso e colarinho) + mãos no teclado */
 .lv-facade {                       /* a fachada: grande, mais suave */
   font-family: var(--font-display); font-weight: 400; font-style: italic;
-  font-size: clamp(2.1rem, 1.1rem + 3.2vw, 3.7rem); line-height: 1.08; letter-spacing: -0.018em;
+  font-size: clamp(1.85rem, 1rem + 2.6vw, 3.1rem); line-height: 1.1; letter-spacing: -0.018em;
   color: var(--ink-soft); text-wrap: balance;
 }
 .lv-inside {                       /* o "por dentro": régua fina + frases separadas por filetes */
@@ -163,13 +163,13 @@ a { color: inherit; }
 }
 .lv-inside p {
   font-family: var(--font-display); font-weight: 400;
-  font-size: clamp(1.35rem, 1rem + 1.05vw, 1.85rem); line-height: 1.32; letter-spacing: -0.012em;
-  padding-block: clamp(1.3rem, 2.4vw, 2rem); text-wrap: pretty;
+  font-size: clamp(1.2rem, 0.95rem + 0.75vw, 1.5rem); line-height: 1.36; letter-spacing: -0.01em;
+  padding-block: clamp(1.05rem, 1.9vw, 1.6rem); text-wrap: pretty;
 }
 .lv-inside p + p { border-top: 1px solid var(--hairline); }
 .lv-inside p:first-child { padding-top: 0.3rem; }
 .lv-inside p:last-child { padding-bottom: 0; }
-.lv-inside em { font-style: italic; }
+.lv-inside strong { font-weight: 650; }   /* destaques: só o negrito */
 
 /* ---------------------------------------------------------------- alívio -- */
 .lv-peak { background: linear-gradient(180deg, var(--blush), var(--peach)); padding-block: calc(var(--section) * 1.35); }   /* só o texto: o respiro vem do espaço */
