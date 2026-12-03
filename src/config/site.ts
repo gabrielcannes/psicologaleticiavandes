@@ -22,7 +22,7 @@ export const WHATSAPP_URL =
   encodeURIComponent('Olá, Letícia! Gostaria de agendar uma sessão.');
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/leticiavandespsi/';
-export const DEVELOPER_URL = 'https://www.linkedin.com/in/gabriel-coelho-cannes-406a84140/';
+export const DEVELOPER_URL = 'https://gabrielcannes.com.br';
 
 export const OG_IMAGE = `${SITE_URL}assets/og-leticia-vandes.jpg`;
 
