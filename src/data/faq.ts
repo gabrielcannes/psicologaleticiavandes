@@ -17,69 +17,58 @@ export interface FaqItem {
 
 export const faq: FaqItem[] = [
   {
-    question: 'A terapia online funciona para ansiedade e sobrecarga?',
+    question: 'Como funciona o atendimento online?',
     open: true,
     answer: [
-      'Sim, a terapia online pode ajudar na ansiedade e na sobrecarga. A Terapia Cognitivo-Comportamental (TCC) é uma das abordagens mais estudadas no mundo para a ansiedade, e as pesquisas mostram que a terapia por videochamada funciona de forma parecida com a presencial.',
-      'Para a sobrecarga e o estresse do dia a dia, estudos também mostram que a TCC ajuda a reduzir os sintomas.',
-      'Cada pessoa tem o seu ritmo e nenhuma terapia garante resultado. Por isso, combinamos objetivos juntas e vamos revisando o caminho ao longo das sessões.',
+      'As sessões acontecem por videochamada, pelo Google Meet, com duração de 50 minutos. Você só precisa de um dispositivo com câmera, internet e um local reservado.',
     ],
-    sources: [
-      { label: 'Hofmann et al., 2012', href: 'https://pubmed.ncbi.nlm.nih.gov/23459093/' },
-      { label: 'Fernandez et al., 2021', href: 'https://doi.org/10.1002/cpp.2594' },
-      { label: 'Hedman-Lagerlöf et al., 2023', href: 'https://pubmed.ncbi.nlm.nih.gov/37159350/' },
-      {
-        label: 'Ruotsalainen et al., 2015 (Cochrane)',
-        href: 'https://www.cambridge.org/core/journals/bjpsych-advances/article/preventing-occupational-stress-in-healthcare-workers-a-cochrane-review/EADA1A0765B8AAA966A1D905017385C2',
-      },
+  },
+  {
+    question: 'Preciso saber exatamente o que quero trabalhar e falar antes de começar?',
+    answer: [
+      'Não. Você não precisa chegar sabendo exatamente o que dizer ou por onde começar. Vamos compreender juntas o que está acontecendo, e eu vou te guiando ao longo das sessões.',
     ],
   },
   {
     question: 'O que é Terapia Cognitivo-Comportamental (TCC)?',
     answer: [
-      'A Terapia Cognitivo-Comportamental (TCC) é uma abordagem da psicologia que trabalha a relação entre pensamentos, emoções e comportamentos. Na prática, psicóloga e paciente definem objetivos juntas, e a paciente pratica no dia a dia as estratégias combinadas nas sessões.',
+      'É uma abordagem da psicologia amplamente estudada e com forte respaldo científico. Busca compreender como pensamentos, emoções e comportamentos se relacionam, ajudando você a desenvolver formas mais saudáveis de lidar com as dificuldades.',
     ],
   },
   {
-    question: 'Como saber se eu preciso de terapia?',
+    question: 'O atendimento é sigiloso?',
     answer: [
-      'Você pode procurar terapia quando preocupações, autocobrança ou cansaço ocupam espaço demais na sua rotina, no seu sono, no seu corpo ou nos seus relacionamentos. Você não precisa estar em crise para começar.',
+      'Sim. Tudo o que é compartilhado durante as sessões é protegido pelo sigilo profissional, conforme as normas do Conselho Federal de Psicologia.',
     ],
   },
   {
-    question: 'Como é a primeira sessão?',
+    question: 'Quais são os valores?',
     answer: [
-      'A primeira sessão é uma conversa para eu entender o que te trouxe até aqui, como está a sua rotina e o que você espera da terapia. Você também tira dúvidas sobre como o processo funciona, sem pressa e sem precisar ter tudo organizado antes.',
+      'O valor é informado no primeiro contato pelo WhatsApp. Assim, também posso explicar como funcionam os pagamentos.',
     ],
   },
   {
-    question: 'As sessões online são sigilosas?',
+    question: 'Atende por convênio?',
     answer: [
-      'Sim. O sigilo profissional, previsto no Código de Ética Profissional do Psicólogo, vale para o atendimento online da mesma forma que no presencial. Para aproveitar melhor a sessão, procure um lugar reservado, com internet estável e, se possível, fones de ouvido.',
+      'Os atendimentos são particulares. Alguns planos oferecem reembolso para consultas fora da rede credenciada, dependendo da cobertura contratada. Posso emitir o recibo para que você consulte essa possibilidade com seu convênio.',
     ],
   },
   {
     question: 'Posso fazer terapia online de qualquer lugar?',
     answer: [
-      'Sim. Como as sessões acontecem por videochamada, você participa de onde estiver, desde que seja um lugar reservado e com boa conexão de internet.',
+      'Sim! Você pode participar de onde estiver, desde que tenha uma boa conexão com a internet e um local reservado para a sessão.',
     ],
   },
   {
-    question: 'Qual a diferença entre terapia online e presencial?',
+    question: 'Como faço para agendar?',
     answer: [
-      'A principal diferença é o formato: o atendimento online acontece por videochamada, e o presencial, no consultório, com os mesmos princípios éticos e técnicos. No online, você economiza o tempo de deslocamento e faz a sessão em um ambiente que já conhece, o que ajuda a manter a regularidade das sessões.',
+      'É só clicar em “Agendar sessão” e me enviar uma mensagem pelo WhatsApp. Conversamos sobre o que você procura, esclareço suas dúvidas e, se fizer sentido para você, combinamos a primeira sessão.',
     ],
   },
   {
-    question: 'Como agendar, e quais são os valores e horários?',
+    question: 'Precisa de ajuda imediata?',
     answer: [
-      'O agendamento é feito pelo WhatsApp da Letícia Vandes, (51) 99018-6517. Valores e horários disponíveis são combinados no primeiro contato.',
-    ],
-  },
-  {
-    question: 'A terapia online serve para momentos de crise?',
-    answer: [
-      'A psicoterapia é um acompanhamento contínuo e não substitui o atendimento de emergência. Se você estiver em sofrimento intenso ou pensando em se machucar, ligue 188 (Centro de Valorização da Vida, CVV, 24 horas, ligação gratuita) ou procure o serviço de urgência mais próximo.',
+      'Em situações de crise ou risco à vida, procure um serviço de emergência, como o SAMU (192). Se precisar conversar, o CVV (188) oferece apoio emocional gratuito, 24 horas por dia.',
     ],
   },
 ];
