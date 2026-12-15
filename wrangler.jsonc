@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "psicologaleticiavandes",
-  "compatibility_date": "2026-12-15",
+  "compatibility_date": "2026-11-01",
   // Site estático: o Astro gera os arquivos em dist/ e o Cloudflare só os serve.
   "build": {
     "command": "npm run build"
